@@ -1,0 +1,17 @@
+# dev-redis-q8.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dev-redis-q8
+  namespace: ns-q8  # Using the required namespace
+  labels:
+    app: dev-redis
+spec:
+  containers:
+  - name: dev-redis-container
+    image: redis:alpine
+    resources:
+      limits:
+        memory: "128Mi"
+        cpu: "500m"
+  # Note: No tolerations section is included

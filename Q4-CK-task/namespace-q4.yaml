@@ -1,0 +1,7 @@
+# namespace-q4.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ns-q4
+  labels:
+    task: q4

@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-q5-b # New Pod name
+  namespace: ns-q5
+  labels:
+    app: q5-test
+spec:
+  containers:
+  - name: q5-container
+    image: busybox
+    command: ["/bin/sh", "-c", "sleep 3600"]
+    volumeMounts:
+    - name: q5-storage
+      mountPath: "/mnt/q5-volume"
+  volumes:
+  - name: q5-storage
+    persistentVolumeClaim:
+      claimName: pvc-q5-claim

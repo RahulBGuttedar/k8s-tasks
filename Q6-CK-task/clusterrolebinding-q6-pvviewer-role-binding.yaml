@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  # ClusterRoleBinding names are unique across the cluster
+  name: q6-pvviewer-role-binding
+subjects:
+- kind: ServiceAccount
+  name: q6-pvviewer   # The ServiceAccount to grant permissions to
+  namespace: ns-q6     # The namespace where the ServiceAccount is
+roleRef:
+  kind: ClusterRole
+  name: q6-pvviewer-role  # The ClusterRole that defines the permissions
+  apiGroup: rbac.authorization.k8s.io

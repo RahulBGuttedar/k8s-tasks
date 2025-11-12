@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pvc-q5-claim
+  namespace: ns-q5
+spec:
+  accessModes:                  # Must match the accessModes of the PV
+    - ReadWriteOnce
+  resources:                    # Requests a storage size. This must be less than or equal to the PV size.
+    requests:
+      storage: 1Gi
+                        # Optional: If you want to bind to a specific PV, you can use volumeName.
+                        # Otherwise, Kubernetes will auto-bind based on size and access mode.
+                        # Here, we let it auto-bind for a cleaner approach.

@@ -1,0 +1,39 @@
+# --- Deployment Resource ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment-q1
+  labels:
+    app: nginx
+spec:
+  replicas: 2 # Task requirement: two replicas
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest # Task requirement: latest nginx image
+        ports:
+        - containerPort: 80 # Nginx's default port
+
+---
+# --- Service Resource (NodePort) ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-nodeport-service-q1
+spec:
+  type: NodePort # Task requirement: NodePort service type
+  selector:
+    app: nginx # Selects Pods with the label 'app: nginx' (the Deployment's Pods)
+  ports:
+    - protocol: TCP
+      port: 80 # The port the Service exposes within the cluster
+      targetPort: 80 # The port the Pods are listening on (nginx)
+      # NodePort is automatically assigned if not specified,
+      # typically in the range 30000-32767

@@ -1,0 +1,58 @@
+1) Questions: (Sowmya, Raksha)
+•	Create a deployment with the latest nginx image and two replicas.
+•	Expose it's port 80 through a service of type NodePort.
+•	Show all elements, including the endpoints.
+•	Get the nginx index page through the NodePort.
+2) Questions: (Hussain)
+•	Create a deployment with the latest nginx image and two replicas.
+•	Expose it's port 80 through a service of type NodePort.
+•	Show all elements, including the endpoints.
+•	Get the nginx index page through the Load balancer
+Hint: If you are not running your cluster on a cloud providing a load balancer service, you can use MetalLB
+3) Questions: (Siddu)
+•	Create a deployment with the latest nginx image and two replicas. add a new deployment using the image bitnami/apache with two replicas.
+•	Expose its port 8080 through a service and query it.
+•	Deploy nginx ingress controller
+•	Create an ingress service that redirects /nginx to the nginx service and /apache to the apache service.
+4) Questions: (Vijay)
+•	Create a pod and mount a volume with hostPath directory.
+•	Check that the contents of the directory are accessible through the pod.
+5) Questions: (Girija)
+•	Create a persistent volume from hostPath and a persistent volume claim corresponding tothat PV. Create a pod that uses the PVC and check that the volume is mounted in the pod.
+•	Create a file from the pod in the volume then delete it and create a new pod with the same volume and show the created file by the first pod.
+6) Questions: (Ayesha)
+ Create a new service account with the name pvviewer. Grant this Service account access to list all PersistentVolumes in the cluster by creating an appropriate cluster role called pvviewer-role and ClusterRoleBinding called pvviewer-role-binding.
+
+
+
+7) Question: (Rahul)
+Create a new deployment called nginx-deploy, with image nginx:1.16 and 1 replica. Record the version. Next upgrade the deployment to version 1.17 using rolling update. Make sure that the version upgrade is recorded in the resource annotation.
+
+8) Question: (Danunjay)
+
+Taint the worker node to be Unschedulable. Once done, create a pod called dev-redis, image redis:alpine to ensure workloads are not scheduled to this worker node. Finally, create a new pod called prod-redis and image redis:alpine with toleration to be scheduled on node01.
+
+9) Question: (Sunil)
+Create a new ClusterRole named deployment-clusterrole, which only allows to create the following resource types:
+Deployment
+Stateful Set
+DaemonSet
+Create a new ServiceAccount named cicd-token in the existing namespace app-team1.
+Bind the new ClusterRole deployment-clusterrole to the new ServiceAccount cicd-token, limited to the namespace app-team1.
+10) Question: (Shwetha)
+Create a new NetworkPolicy named allow-port-from-namespace in the existing
+namespace fubar.
+Ensure that the new NetworkPolicy allows Pods in namespace internal to connect to port 9000 of Pods in namespace fubar.
+Further ensure that the new NetworkPolicy:
+does not allow access to Pods, which don't listen on port 9000
+does not allow access from Pods, which are not in namespace internal
+11) Question: (Pavani, valli devi)
+Create a new ClusterRole named view-pods-role. This ClusterRole should allow any resource associated with it to get, list, and watch Pods.
+Next, create a new namespace named test-namespace. Within that namespace, create a new ServiceAccount named view-pods-sa.
+Bind the view-pods-role ClusterRole to the view-pods-sa ServiceAccount, ensuring that the binding is limited to the test-namespace
+
+12) Question: (Vishvendra)
+
+Create a new namespace named test-namespace.
+Create a new network policy named restricted-network-policy in the test-namespace.
+

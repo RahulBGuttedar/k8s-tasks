@@ -1,0 +1,17 @@
+# service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service-q2
+  namespace: ns-q2
+  labels:
+    app: nginx-q2
+    task: q2
+spec:
+  type: LoadBalancer # Exposes the service using a LoadBalancer IP
+  selector:
+    app: nginx-q2 # Selects the pods created by the deployment
+  ports:
+    - protocol: TCP
+      port: 80 # The service listens on port 80
+      targetPort: 80 # Directs traffic to the container's port 80

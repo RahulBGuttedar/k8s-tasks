@@ -1,0 +1,19 @@
+# rolebinding.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  # You can name the binding anything, e.g., 'cicd-deployment-access'
+  name: cicd-deployment-access
+  # The BINDING MUST be in the namespace where the ServiceAccount lives
+  namespace: app-team1
+roleRef:
+  # References the ClusterRole we created in Step 1
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: deployment-clusterrole
+subjects:
+- kind: ServiceAccount
+  # References the ServiceAccount we created in Step 2
+  name: cicd-token
+  # MUST be the same namespace as the binding and the ServiceAccount
+  namespace: app-team1

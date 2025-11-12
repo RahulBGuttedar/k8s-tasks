@@ -1,0 +1,14 @@
+# q11: Define the RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: view-pods-binding # A name for this specific binding
+  namespace: test-namespace # CRITICAL: This limits the scope to the test-namespace
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole # Reference the cluster-level permissions...
+  name: view-pods-role # ...by name
+subjects:
+- kind: ServiceAccount
+  name: view-pods-sa # ...and grant them to this SA...
+  namespace: test-namespace # ...which is in this namespace.

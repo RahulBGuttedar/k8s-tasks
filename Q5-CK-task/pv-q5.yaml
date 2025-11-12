@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pv-q5-hostpath
+  labels:
+    type: local
+spec:
+  capacity:                             # The size of the volume
+    storage: 1Gi
+  accessModes:                          # Defines how a volume can be accessed
+    - ReadWriteOnce                     # Can be mounted read/write by a single node
+  persistentVolumeReclaimPolicy: Retain # Reclaim policy specifies what happens to the volume after the PVC is deleted
+  hostPath:                             # hostPath is used for single-node development/testing (like Minikube)
+    path: "/mnt/data/q5-pv-data"        # This directory will be created on the Minikube VM

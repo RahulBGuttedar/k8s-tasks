@@ -1,0 +1,22 @@
+# prod-redis-q8.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: prod-redis-q8
+  namespace: ns-q8  # Using the required namespace
+  labels:
+    app: prod-redis
+spec:
+  containers:
+  - name: prod-redis-container
+    image: redis:alpine
+    resources:
+      limits:
+        memory: "128Mi"
+        cpu: "500m"
+  # Toleration section to match the taint
+  tolerations:
+  - key: "workload"
+    operator: "Equal"
+    value: "unschedulable"
+    effect: "NoSchedule"

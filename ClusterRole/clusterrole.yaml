@@ -1,0 +1,14 @@
+# clusterrole.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  # The name requested in the task
+  name: deployment-clusterrole
+rules:
+- apiGroups: ["apps"] # Deployment, StatefulSet, and DaemonSet are in the 'apps' API group
+  resources:
+  - deployments
+  - statefulsets
+  - daemonsets
+# resources: ["deployments", "statefulsets", "daemonsets"] "Can alo write like this in a single line"
+  verbs: ["create"] # The only allowed action is 'create'

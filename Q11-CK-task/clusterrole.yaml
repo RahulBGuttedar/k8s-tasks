@@ -1,0 +1,9 @@
+# Define the ClusterRole
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: view-pods-role
+rules:
+- apiGroups: [""] # "" represents the core API group (where Pods are)
+  resources: ["pods"]
+  verbs: ["get", "list", "watch"]

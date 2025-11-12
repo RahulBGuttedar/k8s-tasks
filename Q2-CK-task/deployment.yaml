@@ -1,0 +1,26 @@
+# deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment-q2
+  namespace: ns-q2
+  labels:
+    app: nginx-q2
+    task: q2
+spec:
+  replicas: 2 # Ensures two pods are running
+  selector:
+    matchLabels:
+      app: nginx-q2
+  template:
+    metadata:
+      labels:
+        app: nginx-q2
+        task: q2
+    spec:
+      containers:
+      - name: nginx-container-q2
+        image: nginx:latest # Use the latest Nginx image
+        ports:
+        - containerPort: 80 # Nginx listens on port 80
+          name: http

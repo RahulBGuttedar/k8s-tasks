@@ -1,0 +1,29 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-path-ingress
+  namespace: default
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx      # Designates which Ingress Controller should handle this resource
+                               # (must match the controller installed in the cluster, typically 'nginx').
+  rules:                       # Defines the routing rules for external traffic.
+  - host: myapp.local          # Specifies the FQDN (hostname) this Ingress rule applies to.
+    http:
+      paths:
+      - path: /nginx
+        pathType: Prefix
+        backend:
+          service:
+            name: nginx-service
+            port:
+              number: 80      # This port must match the service port exposed by the nginx-service object.
+      - path: /apache
+        pathType: Prefix
+        backend:
+          service:
+            name: apache-service
+            port:
+              number: 8080    # This port MUST match the port defined in the 'apache-service' object
+

@@ -1,0 +1,15 @@
+# Define the Namespace
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: test-namespace
+---
+# Define the ServiceAccount in the new Namespace
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: view-pods-sa
+  namespace: test-namespace # Explicitly define the namespace for the ServiceAccount
+
+
+

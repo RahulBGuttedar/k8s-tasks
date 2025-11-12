@@ -1,0 +1,21 @@
+# pod-q4-hostpath.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: q4-hostpath-pod
+  namespace: ns-q4                      # Resource is placed in the required namespace
+  labels:
+    app: q4-hostpath
+spec:
+  containers:
+  - name: q4-container
+    image: busybox:latest               # A lightweight, simple image
+    command: ["sh", "-c", "sleep 3600"] # Command to keep the Pod running
+    volumeMounts:
+    - name: q4-host-vol                 # Name of the volume mount
+      mountPath: /data/q4-host          # The path *inside* the container
+  volumes:
+  - name: q4-host-vol                   # Name of the volume definition
+    hostPath:
+      path: /mnt/q4-data                # **IMPORTANT**: This must match the directory path created on the Minikube VM
+      type: DirectoryOrCreate           # Optional, but recommended: ensures the path exists
